@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Widget Example</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        color: white;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+      }
+
+      .widget-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      iframe {
+        width: 100%;
+        height: 800px;
+        border: none;
+        display: block;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        justify-content: center;
+      }
+
+      .tab {
+        padding: 12px 24px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s;
+        backdrop-filter: blur(10px);
+      }
+
+      .tab:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .tab.active {
+        background: white;
+        color: #667eea;
+      }
+
+      .info {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 20px;
+      }
+
+      .info h2 {
+        margin-bottom: 10px;
+        font-size: 1.5rem;
+      }
+
+      .info p {
+        line-height: 1.6;
+        opacity: 0.9;
+      }
+
+      .code-block {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        overflow-x: auto;
+      }
+
+      .code-block code {
+        color: #4ade80;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        white-space: pre;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        iframe {
+          height: 700px;
+        }
+
+        .tabs {
+          flex-wrap: wrap;
+        }
+
+        .tab {
+          flex: 1;
+          min-width: 100px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🎯 Universal Booking Widget</h1>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchWidget('salon')">
+          Salon
+        </button>
+        <button class="tab" onclick="switchWidget('class')">Class</button>
+        <button class="tab" onclick="switchWidget('rental')">Rental</button>
+      </div>
+
+      <div class="widget-container">
+        <iframe
+          id="booking-widget"
+          src="http://localhost:3000/embed/salon"
+          title="Booking Widget"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <div class="info">
+        <h2>📦 How to Embed</h2>
+        <p>
+          Copy and paste this code into your website to embed the booking
+          widget:
+        </p>
+        <div class="code-block">
+          <code id="embed-code"
+            >&lt;iframe src="http://localhost:3000/embed/salon" width="100%"
+            height="800px" frameborder="0" title="Booking Widget"
+            &gt;&lt;/iframe&gt;</code
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function switchWidget(vertical) {
+        // Update iframe src
+        const iframe = document.getElementById("booking-widget");
+        iframe.src = `http://localhost:3000/embed/${vertical}`;
+
+        // Update active tab
+        const tabs = document.querySelectorAll(".tab");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+        event.target.classList.add("active");
+
+        // Update embed code
+        const embedCode = document.getElementById("embed-code");
+        embedCode.textContent = `<iframe src="http://localhost:3000/embed/${vertical}" width="100%" height="800px" frameborder="0" title="Booking Widget"></iframe>`;
+      }
+    </script>
+  </body>
+</html>
